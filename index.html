@@ -7,107 +7,179 @@
   <meta name="description" content="Portfólio de Enzo Age, estudante de Análise e Desenvolvimento de Sistemas buscando estágio em TI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Barra de navegação fixa no topo -->
   <header class="nav">
-    <a href="#inicio" class="logo">~/enzo<span class="cursor">_</span></a>
-    <nav>
-      <a href="#sobre">sobre</a>
-      <a href="#projetos">projetos</a>
-      <a href="#habilidades">habilidades</a>
-      <a href="#contato">contato</a>
+    <a href="#inicio" class="logo">Enzo Age</a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
     </nav>
+    <div class="nav-social">
+      <a href="https://github.com/Enzoage16" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/enzo-age-3802a734b" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <a href="assets/Curriculo-Enzo_Age.pdf" class="nav-cv" target="_blank" rel="noopener">Currículo</a>
+    </div>
   </header>
 
   <main>
-    <!-- Seção inicial: janela de terminal com efeito de digitação -->
-    <section id="inicio" class="hero">
-      <div class="terminal">
-        <div class="terminal-bar">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <span class="terminal-title">enzo@portfolio: ~</span>
-        </div>
-        <div class="terminal-body">
-          <p><span class="prompt">$</span> whoami</p>
-          <h1>Enzo Age da Silveira</h1>
-          <p><span class="prompt">$</span> cat cargo.txt</p>
-          <p class="typed" id="typed"></p>
-          <p><span class="prompt">$</span> <span class="cursor">▋</span></p>
+    <!-- Hero dividido: passar o mouse em um lado expande aquele lado -->
+    <section id="inicio" class="hero" data-foco="">
+      <div class="lado lado-suporte" data-lado="suporte">
+        <p class="palavra">suporte</p>
+        <div class="lado-info">
+          <p>Organizo o atendimento de chamados com prazos de SLA e automatizo o inventário de máquinas com PowerShell.</p>
+          <a href="#projetos" data-filtro="suporte">Projetos de suporte e infra</a>
         </div>
       </div>
-      <div class="hero-actions">
-        <a href="#projetos" class="btn primary">Ver projetos</a>
-        <a href="assets/Curriculo-Enzo_Age.pdf" class="btn" download>Baixar currículo</a>
+
+      <div class="centro">
+        <!-- Gráfico: metade esquerda é uma rede (nós e cabos), metade direita são linhas de código -->
+        <svg class="emblema" viewBox="0 0 400 400" role="img" aria-label="Círculo dividido: à esquerda uma rede de computadores, à direita linhas de código">
+          <defs>
+            <clipPath id="metade-esq"><rect x="0" y="0" width="200" height="400"/></clipPath>
+            <clipPath id="metade-dir"><rect x="200" y="0" width="200" height="400"/></clipPath>
+            <clipPath id="disco"><circle cx="200" cy="200" r="168"/></clipPath>
+          </defs>
+
+          <g class="rede" clip-path="url(#metade-esq)">
+            <circle cx="200" cy="200" r="168" class="aro"/>
+            <g class="cabos">
+              <path d="M200 200 L128 112"/><path d="M200 200 L92 196"/><path d="M200 200 L134 286"/>
+              <path d="M128 112 L66 150"/><path d="M128 112 L150 58"/><path d="M92 196 L66 150"/>
+              <path d="M92 196 L48 238"/><path d="M134 286 L80 300"/><path d="M134 286 L160 348"/>
+            </g>
+            <g class="pacotes">
+              <path d="M200 200 L128 112 L66 150"/><path d="M200 200 L92 196 L48 238"/><path d="M200 200 L134 286 L160 348"/>
+            </g>
+            <g class="nos">
+              <circle cx="200" cy="200" r="10"/>
+              <circle cx="128" cy="112" r="7"/><circle cx="92" cy="196" r="7"/><circle cx="134" cy="286" r="7"/>
+              <circle cx="66" cy="150" r="4.5"/><circle cx="150" cy="58" r="4.5"/><circle cx="48" cy="238" r="4.5"/>
+              <circle cx="80" cy="300" r="4.5"/><circle cx="160" cy="348" r="4.5"/>
+            </g>
+          </g>
+
+          <g class="codigo" clip-path="url(#metade-dir)">
+            <circle cx="200" cy="200" r="168" class="aro"/>
+            <g clip-path="url(#disco)">
+              <rect x="216" y="70"  width="70"  height="9" rx="4.5" style="--i:0"/>
+              <rect x="236" y="94"  width="120" height="9" rx="4.5" style="--i:1"/>
+              <rect x="236" y="118" width="84"  height="9" rx="4.5" style="--i:2"/>
+              <rect x="256" y="142" width="104" height="9" rx="4.5" style="--i:3"/>
+              <rect x="256" y="166" width="62"  height="9" rx="4.5" style="--i:4"/>
+              <rect x="236" y="190" width="30"  height="9" rx="4.5" style="--i:5"/>
+              <rect x="236" y="214" width="138" height="9" rx="4.5" style="--i:6"/>
+              <rect x="256" y="238" width="90"  height="9" rx="4.5" style="--i:7"/>
+              <rect x="256" y="262" width="56"  height="9" rx="4.5" style="--i:8"/>
+              <rect x="236" y="286" width="30"  height="9" rx="4.5" style="--i:9"/>
+              <rect x="216" y="310" width="96"  height="9" rx="4.5" style="--i:10"/>
+              <rect x="216" y="334" width="40"  height="9" rx="4.5" style="--i:11"/>
+            </g>
+          </g>
+
+          <line x1="200" y1="20" x2="200" y2="380" class="corte"/>
+        </svg>
+
+        <div class="apresentacao">
+          <h1>Enzo Age da Silveira</h1>
+          <p>Estudante de Análise e Desenvolvimento de Sistemas, procurando o primeiro estágio em TI.</p>
+        </div>
+      </div>
+
+      <div class="lado lado-dev" data-lado="dev">
+        <p class="palavra">&lt;dev&gt;</p>
+        <div class="lado-info">
+          <p>Construo sistemas web com Python e Flask e tiro respostas de dados com SQL e pandas.</p>
+          <a href="#projetos" data-filtro="dev">Projetos de dev e dados</a>
+        </div>
       </div>
     </section>
 
     <!-- Sobre mim -->
-    <section id="sobre">
-      <h2><span class="hash">#</span> sobre</h2>
-      <div class="about">
-        <p>
-          Tenho 19 anos e estou no <strong>4º semestre de Análise e Desenvolvimento de Sistemas</strong>
-          na Universidade Tuiuti do Paraná, com previsão de formatura em 06/2027. Moro em Campo Largo - PR.
-        </p>
-        <p>
-          Estou buscando meu <strong>primeiro estágio em TI</strong>: suporte, infraestrutura,
-          desenvolvimento ou dados. Gosto de entender como as coisas funcionam por dentro e de
-          automatizar tarefas repetitivas. Este portfólio reúne os projetos que construí para praticar.
-        </p>
-        <ul class="facts">
-          <li><span>curso</span> ADS · Tuiuti</li>
-          <li><span>local</span> Campo Largo / Curitiba - PR</li>
-          <li><span>inglês</span> avançado</li>
-          <li><span>disponível</span> manhã e tarde</li>
-        </ul>
+    <section id="sobre" class="secao">
+      <h2>Sobre mim</h2>
+      <div class="sobre">
+        <div class="sobre-texto">
+          <p class="destaque">
+            Tenho 19 anos, estou no 4º semestre de ADS na Tuiuti e gosto de entender como as coisas
+            funcionam por dentro, do hardware ao código.
+          </p>
+          <p>
+            Busco meu primeiro estágio em TI, em suporte, infraestrutura, desenvolvimento ou dados.
+            Os projetos abaixo nasceram de problemas reais dessas áreas: atender chamados, saber o que
+            tem instalado em cada máquina e responder uma pergunta com dados em vez de achismo.
+          </p>
+        </div>
+        <dl class="fatos">
+          <div><dt>Curso</dt><dd>ADS, Universidade Tuiuti do Paraná</dd></div>
+          <div><dt>Formatura</dt><dd>Junho de 2027</dd></div>
+          <div><dt>Onde</dt><dd>Campo Largo e Curitiba, PR</dd></div>
+          <div><dt>Inglês</dt><dd>Avançado</dd></div>
+          <div><dt>Horário</dt><dd>Manhã e tarde</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Projetos: os cards são gerados pelo script.js a partir de uma lista -->
-    <section id="projetos">
-      <h2><span class="hash">#</span> projetos</h2>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="project-grid"></div>
+    <!-- Projetos: as linhas são geradas pelo script.js a partir de uma lista -->
+    <section id="projetos" class="secao">
+      <div class="projetos-topo">
+        <h2>Projetos</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar projetos">
+          <button data-filtro="todos" aria-pressed="true">Todos</button>
+          <button data-filtro="suporte" aria-pressed="false">Suporte e infra</button>
+          <button data-filtro="dev" aria-pressed="false">Dev e dados</button>
+        </div>
+      </div>
+      <ol class="projetos" id="lista-projetos"></ol>
     </section>
 
-    <!-- Habilidades -->
-    <section id="habilidades">
-      <h2><span class="hash">#</span> habilidades</h2>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>já uso</h3>
+    <!-- Habilidades, separadas pelos mesmos dois lados do topo -->
+    <section id="habilidades" class="secao">
+      <h2>Habilidades</h2>
+      <div class="habilidades">
+        <div class="grupo grupo-suporte">
+          <h3>Suporte e infra</h3>
           <ul>
-            <li>HTML</li><li>CSS</li><li>SQL / MySQL</li><li>Lógica de programação</li>
-            <li>Power BI</li><li>Pacote Office</li><li>Git</li>
+            <li>Pacote Office</li>
+            <li class="estudando">PowerShell</li><li class="estudando">Redes</li>
           </ul>
         </div>
-        <div class="skill-group">
-          <h3>estudando</h3>
+        <div class="grupo grupo-dev">
+          <h3>Dev e dados</h3>
           <ul>
-            <li>JavaScript</li><li>Python</li><li>PowerShell</li><li>Redes</li>
+            <li>HTML</li><li>CSS</li><li>SQL e MySQL</li><li>Git</li><li>Power BI</li><li>Lógica de programação</li>
+            <li class="estudando">JavaScript</li><li class="estudando">Python</li>
           </ul>
         </div>
       </div>
+      <p class="legenda"><span class="marca-estudando"></span> estudando agora</p>
     </section>
 
     <!-- Contato -->
-    <section id="contato">
-      <h2><span class="hash">#</span> contato</h2>
-      <p>Aberto a oportunidades de estágio. Me chame por qualquer um destes canais:</p>
-      <div class="contact-links">
-        <a href="https://github.com/Enzoage16" target="_blank" rel="noopener">github/Enzoage16</a>
-        <a href="https://www.linkedin.com/in/enzo-age-3802a734b" target="_blank" rel="noopener">linkedin</a>
-        <a href="mailto:enzoageonline@gmail.com">enzoageonline@gmail.com</a>
-        <a href="assets/Curriculo-Enzo_Age.pdf" download>currículo.pdf</a>
+    <section id="contato" class="secao contato">
+      <h2>Contato</h2>
+      <p>Estou disponível para estágio. O jeito mais rápido de falar comigo é por e-mail.</p>
+      <a class="email" href="mailto:enzoageonline@gmail.com">enzoageonline@gmail.com</a>
+      <div class="contato-links">
+        <a href="https://www.linkedin.com/in/enzo-age-3802a734b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Enzoage16" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Curriculo-Enzo_Age.pdf" target="_blank" rel="noopener">Ver currículo (PDF)</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>feito à mão com HTML, CSS e JavaScript · <span id="year"></span></p>
+    <p>Feito à mão com HTML, CSS e JavaScript, <span id="ano"></span>.</p>
   </footer>
 
   <script src="script.js"></script>

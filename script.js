@@ -1,104 +1,109 @@
 // ===== Lista de projetos =====
-// Para adicionar um projeto novo, basta copiar um bloco { ... } e editar.
-// status: "done" (concluído) ou "wip" (em construção)
+// Para adicionar um projeto novo, copie um bloco { ... } e edite.
+// lado: "suporte" (suporte e infra, cor âmbar) ou "dev" (dev e dados, cor ciano)
 const projetos = [
   {
-    titulo: "Portfólio pessoal",
-    descricao: "Este site. Feito sem frameworks, com HTML, CSS e JavaScript puro, responsivo e publicado no GitHub Pages.",
-    area: "dev",
-    tags: ["HTML", "CSS", "JavaScript"],
-    status: "done",
-    github: "https://github.com/enzoage16/enzoage16.github.io",
-    demo: "",
-  },
-  {
-    titulo: "Sistema de chamados (Helpdesk)",
+    titulo: "Sistema de chamados",
     descricao: "Aplicação web para abrir e atender chamados de TI, com perfis de usuário e técnico, prazos (SLA) por prioridade, histórico e painel com gráficos.",
-    area: "suporte",
+    area: "Suporte",
+    lado: "suporte",
     tags: ["Python", "Flask", "MySQL", "pytest"],
-    status: "done",
     github: "https://github.com/Enzoage16/sistema-chamados",
     demo: "",
   },
   {
     titulo: "Inventário automático de máquinas",
     descricao: "Script que coleta hardware, discos, antivírus e programas instalados, aponta problemas de saúde da máquina e gera um relatório HTML.",
-    area: "infra",
+    area: "Infraestrutura",
+    lado: "suporte",
     tags: ["PowerShell", "WMI/CIM", "HTML"],
-    status: "done",
     github: "https://github.com/Enzoage16/inventario-maquinas",
     demo: "",
   },
   {
     titulo: "Fator casa no Brasileirão",
-    descricao: "Análise de 8.785 partidas (2003–2024): quanto vale jogar em casa e se a grama sintética da Baixada aumentou a vantagem do Athletico-PR. Spoiler: não.",
-    area: "dados",
+    descricao: "Análise de 8.785 partidas (2003 a 2024): quanto vale jogar em casa e se a grama sintética da Baixada aumentou a vantagem do Athletico-PR. Spoiler: não.",
+    area: "Dados",
+    lado: "dev",
     tags: ["Python", "pandas", "SQL", "Chart.js"],
-    status: "done",
     github: "https://github.com/Enzoage16/dashboard-brasileirao",
     demo: "https://enzoage16.github.io/dashboard-brasileirao/",
   },
+  {
+    titulo: "Este portfólio",
+    descricao: "Site feito sem frameworks, com HTML, CSS e JavaScript puro, responsivo e publicado no GitHub Pages.",
+    area: "Desenvolvimento",
+    lado: "dev",
+    tags: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/enzoage16/enzoage16.github.io",
+    demo: "",
+  },
 ];
 
-// Nomes que aparecem nos botões de filtro
-const areas = { todos: "todos", dev: "desenvolvimento", suporte: "suporte", infra: "infraestrutura", dados: "dados" };
+const lista = document.getElementById("lista-projetos");
 
-// ===== Monta os cards na tela =====
-function renderProjetos(filtro) {
-  const grid = document.getElementById("project-grid");
-  const lista = filtro === "todos" ? projetos : projetos.filter((p) => p.area === filtro);
-
-  grid.innerHTML = lista
+// ===== Monta as linhas de projeto =====
+function renderProjetos() {
+  lista.innerHTML = projetos
     .map((p) => {
-      const badge = p.status === "done"
-        ? '<span class="badge done">concluído</span>'
-        : '<span class="badge wip">em construção</span>';
       const links = [
-        p.github && `<a href="${p.github}" target="_blank" rel="noopener">código →</a>`,
-        p.demo && `<a href="${p.demo}" target="_blank" rel="noopener">demo →</a>`,
+        `<a href="${p.github}" target="_blank" rel="noopener">Código</a>`,
+        p.demo && `<a href="${p.demo}" target="_blank" rel="noopener">Ver online</a>`,
       ].filter(Boolean).join("");
 
       return `
-        <article class="card">
-          ${badge}
-          <h3>${p.titulo}</h3>
-          <p>${p.descricao}</p>
-          <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-          ${links ? `<div class="card-links">${links}</div>` : ""}
-        </article>`;
+        <li class="projeto projeto-${p.lado}" data-lado="${p.lado}">
+          <p class="projeto-area">${p.area}</p>
+          <div class="projeto-corpo">
+            <h3>${p.titulo}</h3>
+            <p>${p.descricao}</p>
+            <p class="projeto-tags">${p.tags.join(", ")}</p>
+          </div>
+          <div class="projeto-links">${links}</div>
+        </li>`;
     })
     .join("");
 }
 
-// ===== Botões de filtro =====
-function renderFiltros() {
-  const container = document.getElementById("filters");
-  // Só mostra filtros de áreas que têm pelo menos um projeto
-  const usadas = ["todos", ...new Set(projetos.map((p) => p.area))];
-
-  container.innerHTML = usadas
-    .map((a) => `<button data-area="${a}" class="${a === "todos" ? "active" : ""}">${areas[a]}</button>`)
-    .join("");
-
-  container.addEventListener("click", (e) => {
-    if (e.target.tagName !== "BUTTON") return;
-    container.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-    e.target.classList.add("active");
-    renderProjetos(e.target.dataset.area);
+// ===== Filtro: esconde as linhas do outro lado com uma transição =====
+function filtrar(filtro) {
+  document.querySelectorAll("#filtros button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.filtro === filtro));
+  });
+  lista.querySelectorAll(".projeto").forEach((item) => {
+    const mostrar = filtro === "todos" || item.dataset.lado === filtro;
+    clearTimeout(item.timer);
+    if (mostrar) {
+      item.hidden = false;
+      void item.offsetWidth; // força o navegador a aplicar o "hidden = false" antes da transição
+      item.classList.remove("oculto");
+    } else {
+      item.classList.add("oculto");
+      item.timer = setTimeout(() => (item.hidden = true), 350); // sai do layout depois de sumir
+    }
   });
 }
 
-// ===== Efeito de digitação no terminal =====
-function digitar(texto, el, velocidade = 45) {
-  let i = 0;
-  const timer = setInterval(() => {
-    el.textContent += texto[i];
-    i++;
-    if (i >= texto.length) clearInterval(timer);
-  }, velocidade);
-}
+document.getElementById("filtros").addEventListener("click", (e) => {
+  const botao = e.target.closest("button");
+  if (botao) filtrar(botao.dataset.filtro);
+});
 
-renderFiltros();
-renderProjetos("todos");
-digitar("Estudante de ADS · buscando estágio em TI (suporte, infra, dev e dados)", document.getElementById("typed"));
-document.getElementById("year").textContent = new Date().getFullYear();
+// Os links do hero ("Projetos de suporte e infra" etc.) já chegam com o filtro aplicado
+document.querySelectorAll(".lado-info a[data-filtro]").forEach((a) => {
+  a.addEventListener("click", () => filtrar(a.dataset.filtro));
+});
+
+// ===== Hero: o lado com o mouse (ou o foco do teclado) fica em destaque =====
+const hero = document.getElementById("inicio");
+document.querySelectorAll(".lado").forEach((lado) => {
+  const focar = () => (hero.dataset.foco = lado.dataset.lado);
+  const soltar = () => (hero.dataset.foco = "");
+  lado.addEventListener("mouseenter", focar);
+  lado.addEventListener("mouseleave", soltar);
+  lado.addEventListener("focusin", focar);
+  lado.addEventListener("focusout", soltar);
+});
+
+renderProjetos();
+document.getElementById("ano").textContent = new Date().getFullYear();
