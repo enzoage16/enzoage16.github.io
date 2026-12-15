@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enzo Age | Portfólio</title>
+  <meta name="description" content="Portfólio de Enzo Age, estudante de Análise e Desenvolvimento de Sistemas buscando estágio em TI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra de navegação fixa no topo -->
+  <header class="nav">
+    <a href="#inicio" class="logo">~/enzo<span class="cursor">_</span></a>
+    <nav>
+      <a href="#sobre">sobre</a>
+      <a href="#projetos">projetos</a>
+      <a href="#habilidades">habilidades</a>
+      <a href="#contato">contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Seção inicial: janela de terminal com efeito de digitação -->
+    <section id="inicio" class="hero">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">enzo@portfolio: ~</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span> whoami</p>
+          <h1>Enzo Age da Silveira</h1>
+          <p><span class="prompt">$</span> cat cargo.txt</p>
+          <p class="typed" id="typed"></p>
+          <p><span class="prompt">$</span> <span class="cursor">▋</span></p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#projetos" class="btn primary">Ver projetos</a>
+        <a href="assets/Curriculo-Enzo_Age.pdf" class="btn" download>Baixar currículo</a>
+      </div>
+    </section>
+
+    <!-- Sobre mim -->
+    <section id="sobre">
+      <h2><span class="hash">#</span> sobre</h2>
+      <div class="about">
+        <p>
+          Tenho 19 anos e estou no <strong>4º semestre de Análise e Desenvolvimento de Sistemas</strong>
+          na Universidade Tuiuti do Paraná, com previsão de formatura em 06/2027. Moro em Campo Largo - PR.
+        </p>
+        <p>
+          Estou buscando meu <strong>primeiro estágio em TI</strong>: suporte, infraestrutura,
+          desenvolvimento ou dados. Gosto de entender como as coisas funcionam por dentro e de
+          automatizar tarefas repetitivas. Este portfólio reúne os projetos que construí para praticar.
+        </p>
+        <ul class="facts">
+          <li><span>curso</span> ADS · Tuiuti</li>
+          <li><span>local</span> Campo Largo / Curitiba - PR</li>
+          <li><span>inglês</span> avançado</li>
+          <li><span>disponível</span> manhã e tarde</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projetos: os cards são gerados pelo script.js a partir de uma lista -->
+    <section id="projetos">
+      <h2><span class="hash">#</span> projetos</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades">
+      <h2><span class="hash">#</span> habilidades</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>já uso</h3>
+          <ul>
+            <li>HTML</li><li>CSS</li><li>SQL / MySQL</li><li>Lógica de programação</li>
+            <li>Power BI</li><li>Pacote Office</li><li>Git</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>estudando</h3>
+          <ul>
+            <li>JavaScript</li><li>Python</li><li>PowerShell</li><li>Redes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <h2><span class="hash">#</span> contato</h2>
+      <p>Aberto a oportunidades de estágio. Me chame por qualquer um destes canais:</p>
+      <div class="contact-links">
+        <a href="https://github.com/Enzoage16" target="_blank" rel="noopener">github/Enzoage16</a>
+        <a href="https://www.linkedin.com/in/enzo-age-3802a734b" target="_blank" rel="noopener">linkedin</a>
+        <a href="mailto:enzoageonline@gmail.com">enzoageonline@gmail.com</a>
+        <a href="assets/Curriculo-Enzo_Age.pdf" download>currículo.pdf</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>feito à mão com HTML, CSS e JavaScript · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
