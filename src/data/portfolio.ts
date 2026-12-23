@@ -45,10 +45,10 @@ export type SimpleItem = {
 
 export const workItems: SimpleItem[] = [
   {
-    period: "Jovem aprendiz, início em julho de 2025",
+    period: "Desde julho de 2025",
     title: "Auxiliar administrativo",
     description:
-      "Enerbras. Rotinas de escritório, como organização de documentos, planilhas no Excel e apoio à equipe. Foi minha primeira experiência profissional.",
+      "Enerbras, como jovem aprendiz. Monto e atualizo planilhas no Excel para os controles do setor, organizo documentos e apoio a equipe.",
     category: "Administrativo",
   },
 ];
@@ -58,7 +58,7 @@ export const educationItems: SimpleItem[] = [
     period: "Conclusão em 2027",
     title: "Análise e Desenvolvimento de Sistemas",
     description:
-      "Universidade Tuiuti do Paraná, à noite. A conclusão está prevista para o primeiro semestre de 2027.",
+      "Universidade Tuiuti do Paraná, 4º semestre, à noite. A conclusão está prevista para o primeiro semestre de 2027.",
     category: "Graduação",
   },
   {
