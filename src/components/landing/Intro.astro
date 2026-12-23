@@ -1,0 +1,28 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { contact } from "@/data/portfolio";
+import { getContent } from "@/lib/getContent";
+
+const introDefault =
+  "Sou Enzo Age, estudante de Análise e Desenvolvimento de Sistemas. Faço projetos que dá para abrir, clicar e entender. Procuro meu primeiro estágio em TI.";
+---
+
+<section>
+  <Wrapper variant="standard" class="pt-24 lg:pt-28">
+    <div class="grid grid-cols-1 items-end gap-x-4 gap-y-6 lg:grid-cols-4">
+      <Text
+        tag="h1"
+        variant="displayMD"
+        class="font-semibold leading-tight tracking-tighter text-balance text-base-900 lg:col-span-3 dark:text-white"
+        data-editable="intro.text"
+      >
+        {getContent("intro.text", introDefault)}
+      </Text>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href={contact.cv} download class="botao botao-cheio">Baixar currículo</a>
+        <a href={contact.github} target="_blank" rel="noopener" class="botao">GitHub</a>
+      </div>
+    </div>
+  </Wrapper>
+</section>

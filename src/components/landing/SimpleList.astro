@@ -1,0 +1,55 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import type { SimpleItem } from "@/data/portfolio";
+import { getContent } from "@/lib/getContent";
+
+interface Props {
+  id: string;
+  title: string;
+  items: SimpleItem[];
+}
+
+const { id, title, items } = Astro.props;
+const muted = "text-base-600 dark:text-base-300";
+---
+
+<section class="scroll-mt-32" id={id}>
+  <Wrapper variant="standard" class="py-12 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-4">
+      <Text
+        tag="h2"
+        variant="textXL"
+        class="font-semibold leading-snug tracking-tighter lg:col-start-2 lg:col-span-2 text-base-900 dark:text-white"
+        data-editable={`sections.${id}.title`}
+      >
+        {getContent(`sections.${id}.title`, title)}
+      </Text>
+    </div>
+    <div class="mt-8 flex flex-col">
+      {
+        items.map((item, index) => (
+          <article class="grid grid-cols-1 items-start gap-2 border-t border-base-200 py-8 lg:grid-cols-4 lg:gap-4 dark:border-base-800">
+            <Text tag="p" variant="textSM" class={muted} data-editable={`${id}.${index}.period`}>
+              {getContent(`${id}.${index}.period`, item.period)}
+            </Text>
+            <Text
+              tag="h3"
+              variant="textLG"
+              class="font-semibold leading-tight text-base-900 dark:text-white"
+              data-editable={`${id}.${index}.title`}
+            >
+              {getContent(`${id}.${index}.title`, item.title)}
+            </Text>
+            <Text tag="p" variant="textSM" class={muted} data-editable={`${id}.${index}.description`}>
+              {getContent(`${id}.${index}.description`, item.description)}
+            </Text>
+            <Text tag="p" variant="textSM" class={`${muted} lg:ml-auto`} data-editable={`${id}.${index}.category`}>
+              {getContent(`${id}.${index}.category`, item.category)}
+            </Text>
+          </article>
+        ))
+      }
+    </div>
+  </Wrapper>
+</section>

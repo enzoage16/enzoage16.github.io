@@ -1,0 +1,79 @@
+---
+import ProjectVideo from "@/components/landing/ProjectVideo.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import colegas from "@/data/colegas.json";
+import { otherProjects, projectItems } from "@/data/portfolio";
+import { getContent } from "@/lib/getContent";
+
+const link =
+  "text-sm font-medium text-base-900 underline underline-offset-4 transition-colors hover:text-accent-700 dark:text-white dark:hover:text-accent-400";
+---
+
+<section class="scroll-mt-16" id="projects" aria-label="Projetos">
+  <Wrapper variant="standard" class="pt-8 pb-12 lg:pb-20">
+    <div class="grid grid-cols-1 gap-x-6 gap-y-14 lg:grid-cols-2">
+      {
+        projectItems.map((project) => (
+          <div class="flex flex-col">
+            {/* os personagens do jogo espiando por cima do vídeo */}
+            <div class:list={["h-10 items-end gap-2 pl-4 lg:h-12", project.slug === "socorro-meu-pc" ? "flex" : "hidden lg:flex"]} aria-hidden="true">
+              {project.slug === "socorro-meu-pc" &&
+                colegas.map((rosto) => <span class="colega" set:html={rosto} />)}
+            </div>
+            <ProjectVideo
+              href={project.links![0].href}
+              label={project.links![0].label}
+              video={project.video}
+              poster={project.poster}
+              title={project.title}
+            />
+            <Text
+              tag="h2"
+              variant="displayXS"
+              class="mt-5 font-semibold leading-tight tracking-tighter text-base-900 dark:text-white"
+              data-editable={`projects.${project.slug}.title`}
+            >
+              {getContent(`projects.${project.slug}.title`, project.title)}
+            </Text>
+            <Text
+              tag="p"
+              variant="textBase"
+              class="mt-2 max-w-[60ch] text-base-600 dark:text-base-300"
+              data-editable={`projects.${project.slug}.description`}
+            >
+              {getContent(`projects.${project.slug}.description`, project.description)}
+            </Text>
+            <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={project.links![0].href} target="_blank" rel="noopener" class="botao botao-cheio">
+                {project.links![0].label}
+              </a>
+              <a href={`/projeto/${project.slug}`} class={link}>Como foi feito</a>
+              <a href={project.links![1].href} target="_blank" rel="noopener" class={link}>
+                {project.links![1].label}
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 border-t border-base-200 pt-10 lg:mt-24 dark:border-base-800">
+      <Text tag="h2" variant="textXL" class="font-semibold leading-snug tracking-tighter text-base-900 dark:text-white">
+        Também no meu GitHub
+      </Text>
+      <div class="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        {
+          otherProjects.map((project) => (
+            <a href={project.href} target="_blank" rel="noopener" class="group block">
+              <span class="block font-semibold text-base-900 underline-offset-4 group-hover:underline dark:text-white">
+                {project.title}
+              </span>
+              <span class="mt-2 block max-w-[40ch] text-sm text-base-600 dark:text-base-300">{project.description}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </Wrapper>
+</section>

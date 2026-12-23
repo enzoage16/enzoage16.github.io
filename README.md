@@ -1,17 +1,16 @@
-# Portfólio · Enzo Age
+# Portfólio de Enzo Age
 
-Site pessoal com meus projetos, publicado em **https://enzoage16.github.io**.
+Site com meus projetos, formação e contato: https://enzoage16.github.io
 
-Feito sem frameworks, com HTML, CSS e JavaScript puro, responsivo e hospedado no GitHub Pages.
+Feito com Astro, Tailwind CSS e GSAP.
 
-## Projetos
+## Rodar no computador
 
-| Projeto | Área | Tecnologias |
-|---|---|---|
-| [Sistema de chamados](https://github.com/enzoage16/sistema-chamados) | Suporte / desenvolvimento | Python, Flask, MySQL, pytest |
-| [Inventário de máquinas](https://github.com/enzoage16/inventario-maquinas) | Infraestrutura | PowerShell, WMI/CIM |
-| [Fator casa no Brasileirão](https://github.com/enzoage16/dashboard-brasileirao) | Dados | Python, pandas, SQL, Chart.js |
+Precisa do Node 22.12 ou mais novo.
 
-## Adicionar um projeto
+```
+npm install
+npm run dev
+```
 
-Os cards são gerados a partir da lista `projetos` no início do `script.js`: basta copiar um bloco e editar.
+Os textos e os projetos ficam em `src/data/portfolio.ts`. Cada envio para a branch `main` publica o site.

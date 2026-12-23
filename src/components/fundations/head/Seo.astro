@@ -1,0 +1,19 @@
+---
+const title = "Enzo Age | Portfólio";
+const description =
+  "Estudante de Análise e Desenvolvimento de Sistemas na região de Curitiba. Projetos com dados e páginas interativas.";
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/projetos/brasileirao-capa.webp", Astro.site);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
